@@ -4,18 +4,20 @@
 
 #ifndef PRACTICA4_5EDA_FERNANDOPALACIOS_NODO_H
 #define PRACTICA4_5EDA_FERNANDOPALACIOS_NODO_H
+#include <iostream>
 #include <memory>
-#include<iostream>
+
 
 #include"Jugador.h"
+#include"CDato.h"
 class NodoLista {
-private:
+public:
     Jugador dato;
     std::shared_ptr<NodoLista> sig;
-    std::shared_ptr<NodoLista> ant;
-    friend class Lista; // Miembros privados por defecto en class [13]
-public:
-    NodoLista(const Jugador& j) : dato(j), sig(nullptr), ant(nullptr) {}
+
+    NodoLista(Jugador j) : dato(j), sig(nullptr) {}
+
+    friend class Lista; // Lista puede manipular sig y dato directamente [11]
 };
 
 

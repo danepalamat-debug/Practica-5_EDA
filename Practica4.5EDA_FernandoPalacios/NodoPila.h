@@ -11,9 +11,12 @@ class NodoPila {
 private:
     Jugador dato;
     std::shared_ptr<NodoPila> siguiente;
+
+    // El constructor es privado para que solo Pila pueda crearlos
+    NodoPila(Jugador j) : dato(j), siguiente(nullptr) {}
+
+    // Pila es "clase amiga" para acceder a los atributos privados del nodo [3]
     friend class Pila;
-public:
-    NodoPila(const Jugador& j) : dato(j), siguiente(nullptr) {}
 };
 
 

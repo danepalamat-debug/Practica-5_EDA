@@ -14,87 +14,77 @@
 class Lista {
 private:
     std::shared_ptr<NodoLista> cabeza;
+
 public:
     Lista() : cabeza(nullptr) {}
-    ~Lista() { // Romper referencias circulares para liberar memoria [14]
-        while (cabeza) {
-            if (cabeza->sig) cabeza->sig->ant.reset();
-            cabeza = cabeza->sig;
-        }
-    }
 
-    // TAREA: Inserción Ordenada (Usa el índice 0 del vector devuelto)
-    void insertarJugadorEnOrden(const Jugador& j) {
-        std::shared_ptr<NodoLista> nuevo = std::make_shared<NodoLista>(j);
+    // PARTE 1: Método de inserción ordenada (Bajo nivel con punteros) [12, 13]
+    void insertarJugadorEnOrden(Jugador j) {
+        auto nuevo = std::shared_ptr<NodoLista>(new NodoLista(j));
 
-        // El acceso es: getIdentificador() [devuelve vector] ->  [accede al nick]
-        if (!cabeza || j.getId() < cabeza->dato.getId()) {
+        // Caso: Lista vacía o insertar antes del primero (alfabético)
+        if (cabeza == nullptr || j.getId() < cabeza->dato.getId()) {
             nuevo->sig = cabeza;
-            if (cabeza) cabeza->ant = nuevo;
             cabeza = nuevo;
         } else {
             std::shared_ptr<NodoLista> actual = cabeza;
-            while (actual->sig && actual->sig->dato.getId() < j.getId()) {
+            while (actual->sig != nullptr && actual->sig->dato.getId() < j.getId()) {
                 actual = actual->sig;
             }
             nuevo->sig = actual->sig;
-            nuevo->ant = actual;
-            if (actual->sig) actual->sig->ant = nuevo;
             actual->sig = nuevo;
         }
     }
 
+    // PARTE 2: Recorrido manual mediante punteros auxiliares [14, 15]
     void mostrarRanking() const {
-        std::shared_ptr<NodoLista> aux = cabeza;
-        std::cout << "\n--- RANKING OFICIAL (Usando Sobrecarga <<) ---" << std::endl;
-
+        auto aux = cabeza;
+        std::cout << "\n--- RANKING OFICIAL ---" << std::endl;
         while (aux != nullptr) {
-            // Ahora esto funciona correctamente y no da error de "No viable operator<<"
-            std::cout << "Jugador: " << aux->dato.getId()
-                 << " | Puntos: " << (aux->dato.getPuntuacion() < 0 ? "BANEADO" : std::to_string(aux->dato.getPuntuacion()))
-                 << std::endl;
-
-            aux = aux->sig; // Desplazamiento mediante punteros de bajo nivel [8]
+            std::cout << "Nickname: " << aux->dato.getId() <<" ||| Equipo: " << aux->dato.getEquipo()<<"|| Nivel: "<<aux->dato.getNivel()
+            << " | Puntos: " << (aux->dato.getPuntuacion() < 0 ? "BANEADO" : std::to_string(aux->dato.getPuntuacion()))
+            << std::endl;
+            aux = aux->sig;
         }
     }
 
+    // PARTE 3: Cálculo de la talla de la estructura [16]
     int contarJugadores() const {
-        int c = 0;
-        std::shared_ptr<NodoLista> aux = cabeza;
-        while (aux) { c++; aux = aux->sig; }
-        return c;
+        int contador = 0;
+        auto aux = cabeza;
+        while (aux != nullptr) {
+            contador++;
+            aux = aux->sig;
+        }
+        return contador;
     }
 
-    Jugador getJugador(int pos) const {
-        std::shared_ptr<NodoLista> aux = cabeza;
-        for (int i = 0; i < pos && aux; i++) aux = aux->sig;
-        if (!aux) throw std::out_of_range("Índice fuera de rango.");
-        return aux->dato;
-    }
+    bool esVacia() const { return cabeza == nullptr; }
+    std::shared_ptr<NodoLista> getCabeza() const { return cabeza; }
 };
 
-// 4. FUNCIONES GENERALES
-void crearRegistroOrdenado(std::shared_ptr<Pila> p, Lista& l) {
-    while (!p->estaVacia()) {
-        //l.insertarJugadorEnOrden(p->cima());
-        p->pop();
+// --- FUNCIONES GENERALES ---
+
+// Función para procesar la inversión y vaciado de la Pila hacia la Lista [17]
+inline void crearRegistroOrdenado(Pila &p, Lista &l) {
+    while (!p.esVacia()) {
+        l.insertarJugadorEnOrden(p.cima());
+        p.desapilar();
     }
 }
 
-double calcularPorcentajeBaneados(const Lista& l) {
+inline void calcularPorcentajeBaneados(const Lista &l) {
     int total = l.contarJugadores();
-    if (total == 0) return 0.0;
+    if (total == 0) return;
+
     int baneados = 0;
-    for (int i = 0; i < total; i++) {
-        if (l.getJugador(i).getPuntuacion() < 0) baneados++;
+    auto actual = l.getCabeza();
+    while (actual != nullptr) {
+        // Acceso mediante getters públicos de la clase Jugador [18]
+        if (actual->dato.getPuntuacion() < 0) baneados++;
+        actual = actual->sig;
     }
-    return (static_cast<double>(baneados) / total) * 100.0;
+    std::cout << "\nEstadistica: " << (static_cast<double>(baneados) / total) * 100 << "% baneados." << std::endl;
 }
 
-
-
-
-
-
-
-#endif //PRACTICA4_5EDA_FERNANDOPALACIOS_LISTA_H
+#endif

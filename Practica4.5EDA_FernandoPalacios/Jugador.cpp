@@ -10,9 +10,7 @@ Jugador::Jugador(std::string nickname,std::string equipo, int nivel, double punt
     if (nivel<0) {
         throw std::invalid_argument("El nivel de los jugadores ha de ser mayor que 0");
     }
-    if (puntuacion>5000 or puntuacion<0 ) {
-        throw std::range_error("El jugador esta baneado");
-    }
+
     this->nivel = nivel;
     this->puntuacionprevia = puntuacion;
     this->equipo = equipo;
@@ -20,7 +18,7 @@ Jugador::Jugador(std::string nickname,std::string equipo, int nivel, double punt
 }
 
 Jugador::~Jugador() {
-    std::cout<<"-------Jugador destrozado--------";
+
 }
 
 

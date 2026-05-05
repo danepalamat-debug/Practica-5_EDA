@@ -7,26 +7,25 @@
 
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 int main() {
-    // Declaración de pila dinámica con shared_ptr
-    std::shared_ptr<Pila> inscripciones = std::make_shared<Pila>();
-
     try {
-        inscripciones->push(Jugador("Zelda", "Hyrule", 50, 4500));
-        inscripciones->push(Jugador("Baneado99", "Hack", 15, -10));
-        inscripciones->push(Jugador("Aragorn", "Rangers", 95, 4950));
+        Pila inscripciones;
+        Lista oficial;
 
-        Lista registro;
-        crearRegistroOrdenado(inscripciones, registro);
+        // Datos de prueba
+        inscripciones.apilar(Jugador("Zoko", "Omega", 10, 2500.0));
+        inscripciones.apilar(Jugador("Alpha", "Beta", 5, -10.0)); // Baneado
+        inscripciones.apilar(Jugador("Misty", "Vigo", 12, 4800.0));
+        inscripciones.apilar(Jugador("Rocky","GTeam",15,-1000));
 
-        if (registro.contarJugadores() > 0) {
-            std::cout << "--- REGISTRO OFICIAL ORDENADO ---" << std::endl;
-            registro.mostrarRanking();
-            std::cout << "\nEstadísticas: " << calcularPorcentajeBaneados(registro) << "% baneados." << std::endl;
+        crearRegistroOrdenado(inscripciones, oficial);
+
+        if (!oficial.esVacia()) {
+            oficial.mostrarRanking();
+            calcularPorcentajeBaneados(oficial);
         }
 
     } catch (const std::exception& e) {
-        std::cerr << "ERROR: " << e.what() << std::endl; // Uso de cerr para errores [9]
+        std::cerr << "Error: " << e.what() << std::endl;
     }
-
     return 0;
 }

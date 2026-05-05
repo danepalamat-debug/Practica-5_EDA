@@ -14,4 +14,6 @@ add_executable(Practica4_5EDA_FernandoPalacios main.cpp
         NodoPila.h
         Pila.cpp
         Pila.h
+        CDato.cpp
+        CDato.h
 )

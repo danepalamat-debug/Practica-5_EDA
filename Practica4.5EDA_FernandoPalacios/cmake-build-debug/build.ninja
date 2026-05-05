@@ -91,6 +91,13 @@ build CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Pila.cpp.obj: CXX_COMPILER_
   OBJECT_DIR = CMakeFiles\Practica4_5EDA_FernandoPalacios.dir
   OBJECT_FILE_DIR = CMakeFiles\Practica4_5EDA_FernandoPalacios.dir
 
+build CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/CDato.cpp.obj: CXX_COMPILER__Practica4_5EDA_FernandoPalacios_unscanned_Debug C$:/Programación/CLionProjects/Practica4.5EDA_FernandoPalacios/CDato.cpp || cmake_object_order_depends_target_Practica4_5EDA_FernandoPalacios
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\Practica4_5EDA_FernandoPalacios.dir\CDato.cpp.obj.d
+  FLAGS = -g -std=gnu++20 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\Practica4_5EDA_FernandoPalacios.dir
+  OBJECT_FILE_DIR = CMakeFiles\Practica4_5EDA_FernandoPalacios.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target Practica4_5EDA_FernandoPalacios
@@ -99,7 +106,7 @@ build CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Pila.cpp.obj: CXX_COMPILER_
 #############################################
 # Link the executable Practica4_5EDA_FernandoPalacios.exe
 
-build Practica4_5EDA_FernandoPalacios.exe: CXX_EXECUTABLE_LINKER__Practica4_5EDA_FernandoPalacios_Debug CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/main.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Jugador.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Nodo.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Lista.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/NodoPila.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Pila.cpp.obj
+build Practica4_5EDA_FernandoPalacios.exe: CXX_EXECUTABLE_LINKER__Practica4_5EDA_FernandoPalacios_Debug CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/main.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Jugador.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Nodo.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Lista.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/NodoPila.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/Pila.cpp.obj CMakeFiles/Practica4_5EDA_FernandoPalacios.dir/CDato.cpp.obj
   CONFIG = Debug
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32

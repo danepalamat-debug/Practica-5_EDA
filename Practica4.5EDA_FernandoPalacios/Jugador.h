@@ -13,7 +13,7 @@ private:
     std::string nickname;
     std::string equipo;
     int nivel; //Ha de ser mayor que 0
-    double puntuacionprevia; //No ha de ser superior ha 5000 y si es negativo lanzar un aviso (baneado)
+    double puntuacionprevia; //No ha de ser superior ha 5000 y si es negativo _  baneado
 
 public:
     Jugador(std::string nickname,std::string equipo, int nivel, double puntuacion);
